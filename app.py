@@ -4,9 +4,9 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 students = [
-    {"id": 1, "name": "Bat", "age": 21},
-    {"id": 2, "name": "Bold", "age": 22},
-    {"id": 3, "name": "Anu", "age": 20}
+    {"id": 1, "name": "Azbayar", "age": 21},
+    {"id": 2, "name": "Undrah", "age": 22},
+    {"id": 3, "name": "Enhjin", "age": 20}
 ]
 
 @app.route("/")
@@ -47,6 +47,15 @@ def get_student(student_id):
             return jsonify(student)
 
     return jsonify({"error": "Student not found"}), 404
+
+@app.route("/students/search/<string:name>", methods=["GET"])
+def search_student(name):
+    results = [
+        student for student in students
+        if name.lower() in student["name"].lower()
+    ]
+
+    return jsonify(results)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
