@@ -1,0 +1,47 @@
+/* Өнгө, фонтыг нэг газар тодорхойлно */
+:root {
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --text: #1b1f24;
+  --muted: #667085;
+  --accent: #1d4e89;
+  --border: #e3e7ee;
+  --error: #b42318;
+  --ok: #067647;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+
+header { background: var(--accent); color: #fff; padding: 24px; text-align: center; }
+header h1 { margin: 0; font-size: 26px; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.panel h2 { margin: 0 0 14px; font-size: 18px; }
+
+/* Нэмэх форм: дэлгэцийн өргөнөөс хамаарч багана нэмэгдэнэ */
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+input { font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+input:focus { outline: 2px solid #9bb8de; border-color: transparent; }
+.btn { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.msg { color: var(--muted); font-size: 14px; margin: 10px 0 0; min-height: 1em; }
+.msg.error { color: var(--error); font-weight: 600; }
+.msg.ok { color: var(--ok); font-weight: 600; }
+
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.list-head h2 { margin: 0; }
+#search { min-width: 240px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 13px; padding: 10px 8px; border-bottom: 1px solid #cfd6e0; }
+td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+tr.new td { background: #eef6ff; }                       /* шинээр нэмсэн мөрийг түр тодруулна */
+
+@media (max-width: 700px) {
+  table, thead, tbody, tr, th, td { font-size: 13px; }
+  th:nth-child(6), td:nth-child(6), th:nth-child(7), td:nth-child(7) { display: none; }  /* жижиг дэлгэцэнд имэйл, огноог нууна */
+}
