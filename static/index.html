@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">                                                 <!-- кирилл үсэг зөв харагдана -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оюутны бүртгэл</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎓 Оюутны бүртгэл</h1>
+  </header>
+
+  <main>
+    <!-- Шинэ оюутан нэмэх форм: POST /students -->
+    <section class="panel">
+      <h2>Оюутан нэмэх</h2>
+      <form id="addForm" class="form">
+        <input name="name" placeholder="Нэр *" required maxlength="100">
+        <input name="age" type="number" placeholder="Нас *" required min="15" max="100">
+        <input name="student_code" placeholder="Оюутны код" maxlength="20">
+        <input name="major" placeholder="Мэргэжил" maxlength="100">
+        <input name="email" type="email" placeholder="Имэйл" maxlength="150">
+        <button class="btn" type="submit">Нэмэх</button>
+      </form>
+      <p id="formMsg" class="msg"></p>                                    <!-- амжилттай / алдааны мессеж -->
+    </section>
+
+    <!-- Жагсаалт ба хайлт: GET /students, GET /students/search/<name> -->
+    <section class="panel">
+      <div class="list-head">
+        <h2>Оюутнууд</h2>
+        <input id="search" type="search" placeholder="Нэрээр хайх…">
+      </div>
+      <p id="status" class="msg">Ачаалж байна…</p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Нэр</th><th>Нас</th><th>Код</th><th>Мэргэжил</th><th>Имэйл</th><th>Бүртгэгдсэн</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>                                          <!-- мөрүүдийг app.js нэмнэ -->
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
