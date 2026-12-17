@@ -12,7 +12,7 @@ students = [
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Welcome to Student Management API"
+        "Өглөөний Мэдээ": "Сайн байна уу? Student Management API руу тавтай морилно уу!",
     })
 
 @app.route("/health")
